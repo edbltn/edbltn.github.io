@@ -1,0 +1,37 @@
+/* The tracker itself: a dated line, then each project as a name and a short grid of facts, then
+   a closing note. Every rule is scoped to #tracker and brings its own fallback colours, so the
+   same file styles the tracker on /learning/ and inside another page. */
+
+#tracker .u, #tracker .n, #tracker .q, #tracker dt, #tracker li { color: var(--quiet, #5c5c5c); }
+#tracker .u, #tracker .n, #tracker dt { font-size: .875rem; }
+#tracker .u { margin: 0 0 3rem; }
+#tracker .n { margin: 0; max-width: 29rem; }
+#tracker section { margin: 0 0 2.75rem; padding: 0; }
+#tracker h2, #tracker h3 { margin: 0 0 .7rem; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
+#tracker dl { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .55rem 1rem; align-items: baseline; margin: 0; }
+#tracker dt, #tracker dd { margin: 0; }
+#tracker dd { position: relative; }
+#tracker ul { list-style: none; margin: 0; padding: 0; }
+#tracker li { margin: 0; padding: 0; }
+#tracker li + li { margin-top: .3rem; }
+
+/* The progress line sits in the gap under its row, so a row is the same height with or without it. */
+#tracker progress {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  margin-top: 3px;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--track, #dedede);
+}
+#tracker progress::-webkit-progress-bar { background: var(--track, #dedede); }
+#tracker progress::-webkit-progress-value { background: var(--ink, #1c1c1c); }
+#tracker progress::-moz-progress-bar { background: var(--ink, #1c1c1c); }
+
+@media (max-width: 30rem) {
+  #tracker dl { grid-template-columns: 5.9rem minmax(0, 1fr); column-gap: .85rem; }
+}

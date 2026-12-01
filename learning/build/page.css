@@ -1,0 +1,59 @@
+/* The page around the tracker at /learning/. The build inlines this, with the font in place of
+   FONT_DATA, followed by tracker.css. Plain page: one typeface, greys, and one accent colour
+   used only for links. */
+
+:root {
+  color-scheme: light dark;
+  --paper: #fff;
+  --ink: #1c1c1c;
+  --quiet: #5c5c5c;
+  --track: #dedede;
+  --link: #285680;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #151515;
+    --ink: #e9e9e9;
+    --quiet: #a8a8a8;
+    --track: #3a3a3a;
+    --link: #9cc4ea;
+  }
+}
+
+/* The font is inside the page. A line of script in the head hands it to the browser before the
+   first layout; without JavaScript it loads from here a frame later. */
+@font-face {
+  font-family: "Public Sans";
+  src: url(FONT_DATA) format("woff2");
+  font-display: block;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-synthesis: none;
+  overflow-wrap: break-word;
+}
+/* 37rem less the padding holds about 70 characters of body text a line. */
+main { max-width: 37rem; margin: 0 auto; padding: 2.75rem 1.5rem 4.5rem; }
+h1, h2, p { margin: 0; font-weight: 400; }
+p { text-wrap: pretty; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* The name, the title and the one-line introduction. */
+.w { margin-bottom: 2.5rem; }
+h1 { font-size: 2.125rem; line-height: 1.15; letter-spacing: -.015em; margin-bottom: 1rem; text-wrap: balance; }
+.i { margin-bottom: .5rem; }
+
+@media (max-width: 30rem) {
+  main { padding: 1.75rem 1.25rem 3.5rem; }
+  .w { margin-bottom: 2rem; }
+  h1 { font-size: 1.9rem; }
+}

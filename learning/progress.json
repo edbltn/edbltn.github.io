@@ -1,0 +1,120 @@
+{
+  "version": 2,
+  "generated_at": "2026-12-01T02:57:53.000Z",
+  "updated_at": "2026-11-30",
+  "time_zone": "America/New_York",
+  "basis": "seed",
+  "projects": [
+    {
+      "id": "coding",
+      "title": "Solve coding interviews",
+      "status": "not_started",
+      "progress_percent": null,
+      "progress_note": null,
+      "progress_basis": null,
+      "last_activity": null,
+      "next_step": "Solve once, then explain time and space complexity.",
+      "items": [
+        {
+          "id": "two-sum",
+          "title": "Two Sum",
+          "url": "https://leetcode.com/problems/two-sum/",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Solve once, then explain time and space complexity."
+        }
+      ]
+    },
+    {
+      "id": "systems",
+      "title": "Explain system design",
+      "status": "not_started",
+      "progress_percent": null,
+      "progress_note": null,
+      "progress_basis": null,
+      "last_activity": null,
+      "next_step": "Write requirements and sketch the read and write paths.",
+      "items": [
+        {
+          "id": "system-design",
+          "title": "Design a URL shortener",
+          "url": "https://github.com/donnemartin/system-design-primer#design-pastebincom-or-bitly",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Write requirements and sketch the read and write paths."
+        },
+        {
+          "id": "designrounds",
+          "title": "A system design practice round",
+          "url": "https://designrounds.com/",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Choose a prompt and state the requirements before designing."
+        }
+      ]
+    },
+    {
+      "id": "ml",
+      "title": "Build ML fluency",
+      "status": "not_started",
+      "progress_percent": null,
+      "progress_note": null,
+      "progress_basis": null,
+      "last_activity": null,
+      "next_step": "Implement the operation and check the dimensions.",
+      "items": [
+        {
+          "id": "deep-ml",
+          "title": "Matrix times vector",
+          "url": "https://www.deep-ml.com/problems/1",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Implement the operation and check the dimensions."
+        },
+        {
+          "id": "attention",
+          "title": "Attention Is All You Need",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Read the attention section and write a three-sentence explanation."
+        }
+      ]
+    },
+    {
+      "id": "retention",
+      "title": "Remember what I learn",
+      "status": "not_started",
+      "progress_percent": null,
+      "progress_note": null,
+      "progress_basis": null,
+      "last_activity": null,
+      "next_step": "Import the deck in Anki and review five cards.",
+      "items": [
+        {
+          "id": "anki",
+          "title": "System design · Anki deck",
+          "url": "https://github.com/donnemartin/system-design-primer#anki-flashcards",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Import the deck in Anki and review five cards."
+        },
+        {
+          "id": "spaced-repetition",
+          "title": "Write a better recall question",
+          "url": "https://docs.ankiweb.net/background.html",
+          "status": "not_started",
+          "progress_percent": null,
+          "last_activity": null,
+          "next_step": "Create one focused recall question from today’s learning."
+        }
+      ]
+    }
+  ]
+}
