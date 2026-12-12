@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon is stealing your voice</title>
+    <meta name="description" content="Amazon's app asks New Yorkers to send their Council member its own letter about Intro 518, with the text locked. Here is a form you can edit.">
+    <meta name="author" content="Eric Bolton">
+    <meta name="theme-color" content="#faf3e5">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://www.ericdidierbolton.com/amazon-is-stealing-your-voice/">
+    <meta property="og:title" content="Amazon is stealing your voice">
+    <meta property="og:description" content="Amazon's app asks New Yorkers to send their Council member its own letter about Intro 518, with the text locked. Here is a form you can edit.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.ericdidierbolton.com/amazon-is-stealing-your-voice/">
+    <meta property="og:image" content="https://www.ericdidierbolton.com/amazon-is-stealing-your-voice/banner.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="/me.png">
+    <style>
+        @font-face { font-family: "LM Roman 12"; src: url("lmroman12-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+        @font-face { font-family: "LM Roman 12"; src: url("lmroman12-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+        :root {
+            --fs-body: 1.125rem;
+            --fs-large: 1.25rem;
+            --paper: #faf3e5;
+            --ink: #1b1813;
+            --ink-soft: #4f4a40;
+            --ink-faint: #7a7366;
+            --sienna-deep: #8a4f22;
+            --lane-green: #2f6a2a;
+            --road-yellow: #f2c230;
+            --serif: "LM Roman 12", "CMU Serif", "Latin Modern Roman", "Computer Modern", Georgia, "Times New Roman", serif;
+            --gutter: 1.25rem;
+        }
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: var(--serif);
+            font-size: var(--fs-body);
+            line-height: 1.55;
+            color: var(--ink);
+            background: var(--paper);
+            font-variant-numeric: oldstyle-nums;
+            font-kerning: normal;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        :focus-visible {
+            outline: 2px solid var(--sienna-deep);
+            outline-offset: 3px;
+        }
+        a {
+            color: inherit;
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0.5rem;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 0.4rem 0.8rem;
+            z-index: 10;
+        }
+        .skip-link:focus {
+            left: 0.5rem;
+        }
+        .demo-button {
+            display: inline-block;
+            padding: 0.42rem 1.05rem;
+            border: 1px solid var(--lane-green);
+            border-radius: 2px;
+            color: var(--lane-green);
+            letter-spacing: 0.01em;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+        .demo-button:hover,
+        .demo-button:focus-visible {
+            background: var(--lane-green);
+            color: var(--paper);
+        }
+
+        .article { max-width: 38rem; margin: 0 auto; padding: 2.5rem var(--gutter) 4rem; }
+        .article h1 { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 500; line-height: 1.1; text-wrap: balance; }
+        .byline { color: var(--ink-soft); margin: 0.6rem 0 2rem; }
+        .article p { margin-bottom: 1.1em; }
+        .article .byline { margin-bottom: 2rem; }
+        .article figure { margin: 2rem 0; }
+        .article figure img { display: block; width: 100%; max-width: 24rem; height: auto; margin: 0 auto; }
+        form { margin-top: 2.5rem; }
+        form label { display: block; font-weight: 700; margin: 1.4rem 0 0.35rem; }
+        form input, form textarea, form select {
+            display: block; width: 100%; font: inherit; font-size: max(1rem, 16px); line-height: 1.5; color: var(--ink);
+            background: transparent; border: 1px solid var(--ink-faint); border-radius: 2px; padding: 0.55rem 0.7rem;
+        }
+        form select { min-height: 44px; background: var(--paper); }
+        form textarea { min-height: 17rem; resize: vertical; }
+        .article .hint { color: var(--ink-soft); margin: 0.4rem 0 0; }
+        .article .hint:empty { display: none; }
+        form button { font: inherit; min-height: 44px; cursor: pointer; }
+        .send { margin-top: 1.6rem; background: transparent; }
+        #copy { min-height: 0; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
+        [hidden] { display: none !important; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <main class="article" id="main">
+        <h1>Amazon is stealing your voice</h1>
+        <p class="byline">Eric Bolton, December 12th, 2026</p>
+        <p>I opened the Amazon app this morning and got a pop-up: “NYC Council could add up to $5 per order.” On December 17th the Council votes on Intro 518, the Delivery Protection Act, and Amazon wants me to write to my Council member about it.</p>
+        <p>The letter is pre-drafted, asking my Council member to “protect the delivery system.”</p>
+        <figure><img src="banner.png" width="1100" height="1235" alt="Amazon’s banner in its app: “NYC Council could add up to $5 per order.”"></figure>
+        <p>I thought: wouldn’t it be funny to try submitting it expressing strong support instead?</p>
+        <figure><img src="letter.png" width="850" height="1145" alt="Amazon’s form, “Contact your City Council member,” with the letter already written and the text locked."></figure>
+        <p>You can’t. The text is locked. It is impossible to rephrase it with your actual original thoughts. The button to the form (and on the form itself) says “Contact your City Council member,” but that’s clearly not what the form is for.</p>
+        <p>Amazon’s campaign <a href="https://www.foxbusiness.com/politics/amazon-warns-nyc-5-fees-due-mayors-delivery-bill-mamdani-cries-greed">reportedly produced about 60,000 emails</a> to Council members in its first 36 hours 60,000 copies of the exact same letter!</p>
+        <p>So here is a form to submit strong support instead. But feel free to edit it as you wish.</p>
+
+        <form id="letter" autocomplete="on">
+            <label for="who">Your name</label>
+            <input id="who" type="text" autocomplete="name" required>
+
+            <label for="address">Your NYC home address</label>
+            <input id="address" type="text" autocomplete="street-address" aria-describedby="address-hint found">
+            <p class="hint" id="address-hint">Your address is not sent to us or anyone else.</p>
+            <p class="hint" id="found" role="status"></p>
+
+            <div id="pick">
+                <label for="member">Your Council member</label>
+                <select id="member" required><option value="">Choose, or enter your address above</option></select>
+                <p class="hint">Not sure? <a href="https://council.nyc.gov/districts/" target="_blank" rel="noopener">Find your district on council.nyc.gov</a>.</p>
+            </div>
+
+            <label for="message">Your message</label>
+            <textarea id="message" required>I am your constituent and I strongly support Intro 518, the Delivery Protection Act. Please vote yes on December 17th. The people who deliver packages in our neighborhoods deserve an employer that is accountable for their safety and working conditions. Amazon's app asked me to send you a letter opposing this bill and would not let me change a word of it. These words are mine.</textarea>
+
+            <button type="submit" class="demo-button send">Open in my email</button>
+            <p class="hint">This opens a draft in your own email app. Nothing is sent until you send it, and we store nothing.</p>
+            <p class="hint" id="opened" role="status" hidden></p>
+        </form>
+        <noscript><p>This form needs JavaScript. Without it, find your member’s email on <a href="https://council.nyc.gov/districts/">council.nyc.gov</a>.</p></noscript>
+    </main>
+    <script src="find-district.js?v=1"></script>
+    <script>
+        // Members and emails: council.nyc.gov/districts, December 12, 2026.
+        const MEMBERS = {"1": ["Christopher Marte", "District1@council.nyc.gov"], "2": ["Harvey Epstein", "Harvey@council.nyc.gov"], "3": ["Carl Wilson", "District3@council.nyc.gov"], "4": ["Virginia Maloney", "District4@council.nyc.gov"], "5": ["Julie Menin", "SpeakerMenin@council.nyc.gov"], "6": ["Gale A. Brewer", "District6@council.nyc.gov"], "7": ["Shaun Abreu", "District7@council.nyc.gov"], "8": ["Elsie Encarnacion", "District8@council.nyc.gov"], "9": ["Yusef Salaam", "district9@council.nyc.gov"], "10": ["Carmen De La Rosa", "District10@council.nyc.gov"], "11": ["Eric Dinowitz", "dinowitz@council.nyc.gov"], "12": ["Kevin C. Riley", "District12@council.nyc.gov"], "13": ["Shirley Aldebol", "District13@council.nyc.gov"], "14": ["Pierina Ana Sanchez", "District14@council.nyc.gov"], "15": ["Oswald Feliz", "District15@council.nyc.gov"], "16": ["Althea Stevens", "District16@council.nyc.gov"], "17": ["Justin Sanchez", "District17@council.nyc.gov"], "18": ["Amanda Farías", "District18@council.nyc.gov"], "19": ["Vickie Paladino", "District19@council.nyc.gov"], "20": ["Sandra Ung", "district20@council.nyc.gov"], "21": ["Shanel Thomas-Henry", "District21@council.nyc.gov"], "22": ["Tiffany Cabán", "District22@council.nyc.gov"], "23": ["Linda Lee", "District23@council.nyc.gov"], "24": ["James F. Gennaro", "District24@council.nyc.gov"], "25": ["Shekar Krishnan", "District25@council.nyc.gov"], "26": ["Julie Won", "district26@council.nyc.gov"], "27": ["Dr. Nantasha Williams", "District27@council.nyc.gov"], "28": ["Ty Hankerson", "District28@council.nyc.gov"], "29": ["Lynn Schulman", "District29@council.nyc.gov"], "30": ["Phil Wong", "District30@council.nyc.gov"], "31": ["Selvena N. Brooks-Powers", "District31@council.nyc.gov"], "32": ["Joann Ariola", "District32@council.nyc.gov"], "33": ["Lincoln Restler", "District33@council.nyc.gov"], "34": ["Jennifer Gutiérrez", "District34@council.nyc.gov"], "35": ["Crystal Hudson", "District35@council.nyc.gov"], "36": ["Chi Ossé", "District36@council.nyc.gov"], "37": ["Sandy Nurse", "District37@council.nyc.gov"], "38": ["Alexa Avilés", "District38@council.nyc.gov"], "39": ["Shahana Hanif", "District39@council.nyc.gov"], "40": ["Rita C. Joseph", "District40@council.nyc.gov"], "41": ["Darlene Mealy", "District41@council.nyc.gov"], "42": ["Chris Banks", "District42@council.nyc.gov"], "43": ["Susan Zhuang", "District43@council.nyc.gov"], "44": ["Simcha Felder", "AskSimcha@council.nyc.gov"], "45": ["Farah N. Louis", "District45@council.nyc.gov"], "46": ["Mercedes Narcisse", "District46@council.nyc.gov"], "47": ["Kayla Santosuosso", "heykayla@council.nyc.gov"], "48": ["Inna Vernikov", "District48@council.nyc.gov"], "49": ["Kamillah M. Hanks", "District49@council.nyc.gov"], "50": ["David Carr", "DCarr@council.nyc.gov"], "51": ["Frank Morano", "Morano@council.nyc.gov"]};
+        const $ = (id) => document.getElementById(id);
+        const BOROUGH = ['', 'Manhattan', 'the Bronx', 'Brooklyn', 'Queens', 'Staten Island'];
+        for (const d in MEMBERS) $('member').add(new Option(`District ${d}: ${MEMBERS[d][0]}`, d));
+
+        // The whole table is fetched, whatever the address, so the request says nothing about it.
+        let table = null;
+        const load = () => (table ??= fetch('districts.json?v=1').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { table = null; throw e; }));
+        // Asking again about the same address waits for the answer already on its way.
+        let turn = 0, looked = '', answer = null;
+        function look() {
+            const text = $('address').value.trim();
+            if (text !== looked) { looked = text; answer = resolve(text); }
+            return answer;
+        }
+        async function resolve(text) {
+            const mine = ++turn;
+            $('member').value = '';
+            if (!text) { $('found').textContent = ''; return; }
+            let matches;
+            try { matches = FindDistrict.find(await load(), text).matches; }
+            catch (e) { if (mine === turn) { $('found').textContent = 'The lookup did not load. Please choose your Council member below.'; } return; }
+            if (mine !== turn) return;
+            const districts = [...new Set(matches.map((m) => m.district))];
+            if (districts.length === 1) {
+                const [name] = MEMBERS[districts[0]];
+                $('member').value = districts[0];
+                $('found').textContent = `You are in District ${districts[0]}. Your Council member is ${name}.`;
+            } else if (districts.length) {
+                $('found').textContent = `That address exists in ${matches.map((m) => BOROUGH[m.boro]).join(' and ')}. Please add your borough or ZIP code.`;
+            } else {
+                $('found').textContent = 'We could not find that address. Please check it, or choose your Council member below.';
+            }
+        }
+        $('address').addEventListener('focus', () => load().catch(() => {}));
+        $('address').addEventListener('change', look);
+
+        function link() {
+            const [, email] = MEMBERS[$('member').value];
+            const body = $('message').value.trim() + '\n\n' + $('who').value.trim();
+            return 'mailto:' + email + '?subject=' + encodeURIComponent('Intro 518, the Delivery Protection Act') + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+        }
+        $('letter').querySelector('.send').addEventListener('click', async (event) => {
+            event.preventDefault();
+            await look();
+            if (!$('letter').reportValidity()) return;
+            const [name, email] = MEMBERS[$('member').value];
+            $('opened').replaceChildren(`Your email app should now show a draft to ${name}, ${email}. If it does not, `, Object.assign(document.createElement('button'), { type: 'button', id: 'copy', textContent: 'copy the message' }), ' and paste it into an email.');
+            $('opened').hidden = false;
+            $('copy').addEventListener('click', async (e) => {
+                try { await navigator.clipboard.writeText($('message').value.trim() + '\n\n' + $('who').value.trim()); e.target.textContent = 'copied'; }
+                catch (err) { $('message').select(); }
+            });
+            window.location.href = link();
+        });
+    </script>
+</body>
+</html>
