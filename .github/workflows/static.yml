@@ -38,6 +38,9 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      # Since December 15th, 2026 the next step looked 0.5 s after the upload, was told there was none, and never asks twice.
+      - name: Wait for the upload to be listed
+        run: sleep 30
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
