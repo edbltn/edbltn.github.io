@@ -26,7 +26,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.try1.outputs.page_url || steps.try2.outputs.page_url || steps.try3.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -38,9 +38,23 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
-      # Since December 15th, 2026 the next step looked 0.5 s after the upload, was told there was none, and never asks twice.
-      - name: Wait for the upload to be listed
-        run: sleep 30
+      # The deploy step asks once for the upload. On December 15th, 2026 it asked before GitHub listed it and failed, so it gets three tries.
       - name: Deploy to GitHub Pages
-        id: deployment
+        id: try1
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait 5 seconds
+        if: steps.try1.outcome == 'failure'
+        run: sleep 5
+      - name: Deploy, second try
+        id: try2
+        if: steps.try1.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait 25 seconds
+        if: steps.try2.outcome == 'failure'
+        run: sleep 25
+      - name: Deploy, third try
+        id: try3
+        if: steps.try2.outcome == 'failure'
         uses: actions/deploy-pages@v5
