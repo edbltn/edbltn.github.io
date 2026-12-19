@@ -189,6 +189,7 @@
             const body = $('message').value.trim() + '\n\n' + $('who').value.trim();
             return 'mailto:' + email + '?subject=' + encodeURIComponent('Intro 518, the Delivery Protection Act') + '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
         }
+        $('letter').querySelector('.send').addEventListener('mousedown', (event) => event.preventDefault());
         $('letter').querySelector('.send').addEventListener('click', async (event) => {
             event.preventDefault();
             await look();
