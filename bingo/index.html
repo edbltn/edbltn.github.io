@@ -11,24 +11,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --sky:#bfe7fb; --mint:#dcf6ea; --cream:#fff8ec;
-    --ink:#2c5d72; --ink-soft:#5b8aa0;
-    --coral:#ff8d7a; --coral-d:#ff6f59;
-    --sun:#ffd964; --teal:#3a9bb8;
-    --green:#5ccb8f; --green-d:#36b073;
-    --white:#ffffff;
-    --shadow:0 10px 30px rgba(40,90,114,.16);
-    --radius:20px;
+    --page:#f1f9fc; --white:#fff;
+    --ink:#234c5e; --ink-soft:#48697a; --line:#b9d3de; --teal:#1f7690;
+    --green:#d5f2e1; --green-d:#17683f; --gold:#ffeebb; --gold-d:#7a5600;
+    --alert:#b23a26;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;
-    color:var(--ink);
-    min-height:100dvh;
-    background:linear-gradient(160deg,var(--sky) 0%,var(--mint) 45%,var(--cream) 100%);
-    background-attachment:fixed;
-    overflow-x:hidden;
+    font-family:'Fredoka',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;
+    color:var(--ink);background:var(--page);min-height:100dvh;overflow-x:hidden;
   }
   /* floating background critters */
   .bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
@@ -38,101 +30,105 @@
     50%{translate:0 -18px;}
     100%{translate:0 16px;}
   }
-  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 16px 60px;}
+  /* one column, one left edge, gaps in steps of 8 */
+  .wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:32px 16px 48px;}
 
-  h1{font-weight:700;font-size:clamp(28px,7vw,44px);margin:.2em 0 .1em;line-height:1.05;text-align:center;}
-  .sub{text-align:center;color:var(--ink-soft);font-weight:500;font-size:clamp(15px,3.6vw,18px);margin:0 auto 22px;max-width:30em;}
-  .card{background:rgba(255,255,255,.82);backdrop-filter:blur(6px);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:2px solid rgba(255,255,255,.9);}
+  h1{font-weight:600;font-size:28px;margin:0 0 8px;line-height:1.2;}
+  .sub{color:var(--ink-soft);margin:0 0 24px;max-width:60ch;}
 
-  label{display:block;font-weight:600;margin:14px 0 6px;font-size:15px;}
+  label{display:block;font-weight:500;margin:0 0 8px;}
   input[type=text],textarea{
     width:100%;font-family:inherit;font-size:16px;color:var(--ink);
-    background:var(--white);border:2px solid #d4ebf4;border-radius:14px;
-    padding:13px 15px;outline:none;transition:border-color .15s,box-shadow .15s;
+    background:var(--white);border:1px solid var(--line);border-radius:8px;padding:12px;
   }
-  textarea{resize:vertical;min-height:84px;line-height:1.4;}
-  input[type=text]:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(58,155,184,.16);}
+  ::placeholder{color:#5f7f8e;opacity:1;}
+  textarea{display:block;resize:vertical;min-height:88px;line-height:1.5;}
+  .field{margin-bottom:24px;}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
 
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
   .chip{
-    cursor:pointer;border:2px dashed #bfe0d2;background:rgba(220,246,234,.7);
-    color:var(--ink);font-family:inherit;font-size:13.5px;font-weight:500;
-    padding:8px 12px;border-radius:999px;transition:transform .1s,background .15s,border-color .15s;
+    cursor:pointer;border:1px solid var(--line);background:var(--white);
+    color:var(--ink);font-family:inherit;font-size:14px;text-align:left;padding:8px 12px;border-radius:8px;
   }
-  .chip:hover{background:#cdeede;border-color:var(--green);}
-  .chip:active{transform:scale(.95);}
+  .chip:hover{border-color:var(--teal);}
 
   .btn{
-    display:block;width:100%;margin-top:22px;cursor:pointer;border:none;
-    font-family:inherit;font-weight:600;font-size:19px;color:#fff;
-    background:linear-gradient(180deg,var(--coral),var(--coral-d));
-    padding:15px;border-radius:16px;box-shadow:0 8px 18px rgba(255,111,89,.35);
-    transition:transform .1s,filter .15s;
+    display:inline-block;cursor:pointer;font-family:inherit;font-weight:500;font-size:16px;color:var(--white);
+    background:var(--teal);border:1px solid var(--teal);min-height:48px;padding:8px 24px;border-radius:8px;
   }
-  .btn:hover{filter:brightness(1.04);}
-  .btn:active{transform:translateY(2px);}
-  .btn[disabled]{filter:grayscale(.4) brightness(.95);cursor:default;transform:none;}
-  .err{color:var(--coral-d);font-weight:600;text-align:center;margin-top:12px;min-height:1.2em;}
-  .hint{color:var(--ink-soft);font-size:13.5px;text-align:center;margin-top:12px;}
+  .btn:hover{text-decoration:underline;}
+  .btn[disabled]{opacity:.6;cursor:default;text-decoration:none;}
+  .btn-ghost{background:var(--white);color:var(--ink);border-color:var(--line);}
+  .err{color:var(--alert);font-weight:500;margin-top:8px;}
+  .err:empty{display:none;}
+  .hint{color:var(--ink-soft);font-size:14px;margin-top:8px;}
 
   /* waiting room */
-  .count{text-align:center;font-weight:700;font-size:clamp(46px,16vw,90px);line-height:1;margin:6px 0 2px;color:var(--teal);}
-  .count small{font-size:.42em;color:var(--ink-soft);}
-  .eggs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:340px;margin:22px auto 6px;}
-  .eggs span{font-size:30px;text-align:center;filter:drop-shadow(0 3px 3px rgba(40,90,114,.12));transition:transform .3s;}
+  .count{font-weight:600;font-size:48px;line-height:1.1;margin:0;}
+  .count small{font-size:16px;font-weight:400;color:var(--ink-soft);}
+  .eggs{display:grid;grid-template-columns:repeat(5,40px);gap:8px;margin:16px 0 24px;}
+  .eggs span{font-size:30px;line-height:40px;}
   .eggs span.hatched{animation:pop .4s ease;}
   @keyframes pop{0%{transform:scale(.3) rotate(-20deg);}70%{transform:scale(1.25);}100%{transform:scale(1);}}
-  .myfact{background:rgba(255,217,100,.28);border:2px solid var(--sun);border-radius:14px;padding:12px 16px;margin:18px auto 0;max-width:30em;text-align:center;font-weight:500;}
-  .myfact b{display:block;font-weight:600;color:var(--teal);font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px;}
+  .myfact{max-width:60ch;overflow-wrap:anywhere;}
+  .myfact b{display:block;font-weight:500;}
+  .more{color:var(--ink-soft);}
 
   /* board */
-  .board-head{text-align:center;margin-bottom:14px;}
-  .legend{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;color:var(--ink-soft);font-size:14px;margin-top:4px;}
-  .pill{background:rgba(255,255,255,.7);border-radius:999px;padding:5px 12px;font-weight:500;}
-  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 24px;color:var(--ink-soft);font-size:14px;margin-bottom:16px;}
+  .legend span{display:flex;align-items:center;gap:8px;}
+  .legend i{width:16px;height:16px;border-radius:4px;border:1px solid var(--gold-d);background:var(--gold);}
+  .legend i.found{border-color:var(--green-d);background:var(--green);}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
   .cell{
-    background:rgba(255,255,255,.92);border:2px solid #d8eef6;border-radius:13px;
-    padding:6px 5px 6px;display:flex;flex-direction:column;min-height:96px;min-width:0;
-    transition:transform .12s,border-color .2s,background .25s,box-shadow .2s;
+    background:var(--white);border:1px solid var(--line);border-radius:8px;
+    padding:8px;display:flex;flex-direction:column;min-height:112px;min-width:0;
   }
-  .cell .fact{flex:1;font-size:10.5px;line-height:1.22;font-weight:500;overflow:hidden;margin-bottom:5px;word-break:break-word;}
+  .cell .fact{flex:1;font-size:12px;line-height:1.3;margin-bottom:8px;overflow-wrap:anywhere;}
   .cell .who{
-    width:100%;min-width:0;font-family:inherit;font-size:12px;font-weight:600;text-align:center;
-    border:none;border-top:2px dashed #cfe6f0;background:transparent;color:var(--ink);
-    padding:5px 2px 2px;outline:none;
+    width:100%;min-width:0;font-family:inherit;font-size:13px;font-weight:500;
+    border:none;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:8px 0 0;
   }
-  .cell .who::placeholder{color:#a9c7d4;font-weight:400;}
-  .cell.filled{background:linear-gradient(170deg,#d6f7e6,#aee9c9);border-color:var(--green-d);box-shadow:0 6px 14px rgba(54,176,115,.22);}
-  .cell.filled .who{border-top-color:rgba(54,176,115,.5);color:var(--green-d);}
-  .cell.me{background:linear-gradient(170deg,#fff0c2,#ffe08a);border-color:var(--sun);}
-  .cell.me .who{border-top-color:rgba(230,170,40,.5);color:#a9760f;}
-  .cell.me .fact::after{content:" 🐣";}
+  .cell .who::placeholder{font-weight:400;}
+  .cell.filled{background:var(--green);border-color:var(--green-d);}
+  .cell.filled .who{border-top-color:var(--green-d);color:var(--green-d);}
+  .cell.me{background:var(--gold);border-color:var(--gold-d);}
+  .cell.me .who{border-top-color:var(--gold-d);color:var(--gold-d);}
   .cell.line{animation:wob .5s ease;}
   @keyframes wob{0%,100%{transform:scale(1);}50%{transform:scale(1.06) rotate(1deg);}}
+  @media (max-width:600px){
+    .grid{gap:4px;}
+    .cell{padding:6px 4px;}
+    .cell .fact{font-size:11px;line-height:1.25;}
+    .cell .who{font-size:12px;}
+  }
 
-  .banner{text-align:center;font-weight:700;font-size:20px;color:var(--green-d);background:rgba(92,203,143,.16);border:2px solid var(--green);border-radius:14px;padding:10px;margin-bottom:14px;}
-  .footer{text-align:center;margin-top:26px;}
-  .footer a{color:var(--ink-soft);font-size:13px;text-decoration:none;border-bottom:1px dotted var(--ink-soft);cursor:pointer;}
+  .banner{font-weight:600;color:var(--green-d);margin-bottom:16px;}
+  .footer{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:24px;}
+  .footer button{
+    font-family:inherit;font-size:14px;color:var(--teal);background:none;border:0;padding:0;min-height:44px;
+    cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;
+  }
 
   /* loading */
-  .loading{text-align:center;padding:40px 0;color:var(--ink-soft);font-size:18px;font-weight:500;}
+  .loading{color:var(--ink-soft);}
   .loading .spin{font-size:48px;display:inline-block;animation:swim 2.4s ease-in-out infinite;}
-  @keyframes swim{0%{transform:translateX(-12px) scaleX(1);}49%{transform:translateX(12px) scaleX(1);}50%{transform:translateX(12px) scaleX(-1);}99%{transform:translateX(-12px) scaleX(-1);}100%{transform:translateX(-12px) scaleX(1);}}
+  @keyframes swim{0%{transform:translateX(0) scaleX(1);}49%{transform:translateX(24px) scaleX(1);}50%{transform:translateX(24px) scaleX(-1);}99%{transform:translateX(0) scaleX(-1);}100%{transform:translateX(0) scaleX(1);}}
 
   /* celebration modal */
   #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;}
-  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(44,93,114,.35);backdrop-filter:blur(3px);animation:fade .3s ease;}
+  .modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(35,76,94,.5);animation:fade .3s ease;}
   @keyframes fade{from{opacity:0;}to{opacity:1;}}
-  .modal .box{background:var(--cream);border-radius:26px;padding:30px 26px;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(40,90,114,.35);border:3px solid #fff;animation:bounce .5s cubic-bezier(.2,1.3,.4,1);}
+  .modal .box{background:var(--white);border-radius:8px;padding:24px;max-width:400px;animation:bounce .5s cubic-bezier(.2,1.3,.4,1);}
   @keyframes bounce{from{transform:scale(.6);opacity:0;}to{transform:scale(1);opacity:1;}}
-  .modal h2{font-size:42px;margin:0 0 6px;color:var(--coral-d);}
-  .modal .critters{font-size:42px;margin:6px 0 10px;}
-  .modal p{color:var(--ink);font-weight:500;font-size:17px;line-height:1.4;margin:0 0 8px;}
-  .modal .big{font-weight:600;color:var(--teal);}
-  .modal h3.ctitle{font-size:27px;margin:0 0 6px;color:var(--teal);font-weight:700;}
-  .modal .btn{margin-top:12px;}
-  .btn-ghost{background:rgba(255,255,255,.72);color:var(--ink);box-shadow:none;border:2px solid #d4ebf4;}
-  .btn-ghost:hover{filter:none;background:#fff;}
+  .modal h2,.modal h3{font-size:28px;font-weight:600;line-height:1.2;margin:0 0 8px;}
+  .modal h3{font-size:20px;}
+  .modal .critters{font-size:32px;line-height:1.2;margin:0 0 8px;}
+  .modal p{margin:0 0 8px;}
+  .modal .big{font-weight:500;}
+  .modal .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  @media (prefers-reduced-motion:reduce){.bg span,.loading .spin{animation:none;}}
 </style>
 </head>
 <body>
@@ -238,29 +234,29 @@ function renderInput(){
   const app = $("#app");
   const adding = !!me;                 // you've already submitted at least one fact
   const canBack = me || viewing;       // there's already a board to return to
-  const heading = adding ? "Add another fact 🥚" : "Baby Shower Bingo 🐳🦕";
+  const heading = adding ? "Add another fact" : "Baby Shower Bingo";
   const sub = adding
     ? "Got another baby-fact to throw in the pod? Add as many as you like — each one lands on the boards as its own square."
     : `Drop a true baby-fact about yourself. Once ${TOTAL} facts are submitted, your bingo board hatches — then go meet the humans behind the facts!`;
-  const btnLabel = adding ? "Add this fact ➕" : "Join the pod 🐳";
-  const backLabel = canBack ? "← Back to the board" : "Skip — just take me to the board →";
+  const btnLabel = adding ? "Add this fact" : "Join the pod";
+  const backLabel = canBack ? "Back to the board" : "Skip, just take me to the board";
 
   app.innerHTML = `
     <h1>${heading}</h1>
     <p class="sub">${sub}</p>
-    <div class="card">
+    <div class="field">
       <label for="name">Your name</label>
       <input id="name" type="text" placeholder="e.g. Auntie Jess" autocomplete="name" maxlength="60" value="${esc(me ? me.name : "")}">
-
-      <label for="fact">A fun baby-fact about you</label>
-      <textarea id="fact" maxlength="220" placeholder="Something true & memorable about little-you 👶"></textarea>
-      <div class="chips" id="chips"></div>
-
-      <button class="btn" id="go">${btnLabel}</button>
-      <div class="err" id="err"></div>
-      <div class="hint">Make it specific & guessable — this exact fact lands on everyone's bingo board.</div>
     </div>
-    <div class="footer"><a id="skip">${backLabel}</a></div>`;
+    <div class="field">
+      <label for="fact">A fun baby-fact about you</label>
+      <textarea id="fact" maxlength="220" placeholder="Something true & memorable about little-you"></textarea>
+      <div class="chips" id="chips"></div>
+    </div>
+    <button class="btn" id="go">${btnLabel}</button>
+    <div class="err" id="err" role="alert"></div>
+    <div class="hint">Make it specific & guessable — this exact fact lands on everyone's bingo board.</div>
+    <div class="footer"><button type="button" id="skip">${backLabel}</button></div>`;
 
   const chips = $("#chips");
   chips.innerHTML = PROMPTS.map((p,i)=>`<button class="chip" data-i="${i}">${esc(p)}</button>`).join("");
@@ -284,8 +280,8 @@ async function submitFact(){
   const name = $("#name").value.trim();
   const fact = $("#fact").value.trim();
   const err = $("#err"), btn = $("#go");
-  if(!name){ err.textContent="Pop your name in first! 🍼"; return; }
-  if(fact.length < 4){ err.textContent="Give us a real baby-fact 👶"; return; }
+  if(!name){ err.textContent="Pop your name in first!"; return; }
+  if(fact.length < 4){ err.textContent="Give us a real baby-fact"; return; }
   err.textContent="";
   const origLabel = btn.textContent;
   btn.disabled = true; btn.textContent = "Sending to the pod…";
@@ -341,16 +337,14 @@ function renderWaiting(count){
       : `<span>🥚</span>`;
   }
   const status = me
-    ? `<div class="myfact"><b>You're in 🎉 — your ${mine.length>1?`${mine.length} facts`:`fact`}</b>${esc(me.fact)}${mine.length>1?` <span style="opacity:.55">(+${mine.length-1} more)</span>`:``}</div>`
-    : `<div class="myfact"><b>👀 Spectating</b>Tap "Submit a fact" below to add yourself to the pod.</div>`;
+    ? `<div class="myfact"><b>You're in. Your ${mine.length>1?`${mine.length} facts`:`fact`}:</b>${esc(me.fact)}${mine.length>1?` <span class="more">(+${mine.length-1} more)</span>`:``}</div>`
+    : `<div class="myfact"><b>Spectating</b>Tap "Submit a fact" below to add yourself to the pod.</div>`;
   $("#app").innerHTML = `
-    <h1>Almost hatching! 🥚</h1>
+    <h1>Almost hatching!</h1>
     <p class="sub">Your bingo board appears the moment ${TOTAL} facts are submitted. Go say hi while we wait!</p>
-    <div class="card">
-      <div class="count">${count}<small> / ${TOTAL} submissions</small></div>
-      <div class="eggs">${eggs}</div>
-      ${status}
-    </div>
+    <div class="count">${count}<small> of ${TOTAL} submissions</small></div>
+    <div class="eggs">${eggs}</div>
+    ${status}
     ${footerHTML()}`;
   wireFooter();
 }
@@ -375,11 +369,9 @@ function buildBoard(facts){
   });
 
   $("#app").innerHTML = `
-    <div class="board-head">
-      <h1>Find the humans 🔎</h1>
-      <p class="sub">Mingle! When you meet the person a square describes, write their name in it. 5 in a row = BINGO.</p>
-      <div class="legend"><span class="pill">🐣 gold = you</span><span class="pill">💚 green = found</span></div>
-    </div>
+    <h1>Find the humans</h1>
+    <p class="sub">Mingle! When you meet the person a square describes, write their name in it. Five in a row is bingo.</p>
+    <div class="legend"><span><i></i>You</span><span><i class="found"></i>Found</span></div>
     <div class="banner" id="banner" style="display:none"></div>
     <div class="grid" id="grid">${cells}</div>
     ${footerHTML()}`;
@@ -435,7 +427,7 @@ function checkBingo(){
 function updateBanner(){
   const b = $("#banner"); if(!b) return;
   const n = knownLines.size;
-  if(n>0){ b.style.display="block"; b.textContent = `🎉 BINGO! ${n} line${n>1?"s":""} complete — go brag to the room!`; }
+  if(n>0){ b.style.display="block"; b.textContent = `Bingo! ${n} line${n>1?"s":""} complete — go brag to the room!`; }
   else b.style.display="none";
 }
 function flashLine(id){
@@ -450,12 +442,12 @@ function celebrate(){
   const m = document.createElement("div");
   m.className="modal";
   m.innerHTML = `<div class="box">
-      <h2>BINGO! 🎉</h2>
+      <h2>Bingo!</h2>
       <div class="critters">🐳 🦕 🍼 🥚 🐋</div>
       <p>You got <span class="big">5 in a row!</span></p>
-      <p>Grab everyone's attention and tell the room the <span class="big">5 baby-facts about 5 people</span> you discovered. 🎤</p>
-      <button class="btn" id="backGrid">Back to the grid ✏️</button>
-      <button class="btn btn-ghost" id="newGame">Start a new game 🔄</button>
+      <p>Grab everyone's attention and tell the room the <span class="big">5 baby-facts about 5 people</span> you discovered.</p>
+      <div class="acts"><button class="btn" id="backGrid">Back to the grid</button>
+      <button class="btn btn-ghost" id="newGame">Start a new game</button></div>
     </div>`;
   document.body.appendChild(m);
   $("#backGrid").onclick = ()=>m.remove();
@@ -463,7 +455,7 @@ function celebrate(){
     m.remove();
     confirmModal("Start a new game?",
       "This clears the names you've written on your board. Your own fact stays in the game.",
-      "Yes, new game 🔄", newGame);
+      "Yes, new game", newGame);
   };
   m.addEventListener("click", e=>{ if(e.target===m) m.remove(); });
 }
@@ -481,8 +473,8 @@ function confirmModal(title, body, yesLabel, onYes){
       <div class="critters">🐳 🦕</div>
       <h3 class="ctitle">${esc(title)}</h3>
       <p>${esc(body)}</p>
-      <button class="btn" id="cYes">${esc(yesLabel)}</button>
-      <button class="btn btn-ghost" id="cNo">Cancel</button>
+      <div class="acts"><button class="btn" id="cYes">${esc(yesLabel)}</button>
+      <button class="btn btn-ghost" id="cNo">Cancel</button></div>
     </div>`;
   document.body.appendChild(m);
   $("#cYes").onclick = ()=>{ m.remove(); onYes && onYes(); };
@@ -526,10 +518,10 @@ function fireConfetti(){
 /* ---------- host controls (name === "Eric Bolton") ---------- */
 function isHost(){ return norm(me && me.name) === "eric bolton"; }
 function footerHTML(){
-  const submitLabel = me ? "➕ Submit another fact" : "➕ Submit a fact";
+  const submitLabel = me ? "Submit another fact" : "Submit a fact";
   return `<div class="footer">` +
-    `<a id="another">${submitLabel}</a> &nbsp;·&nbsp; <a id="reset">Start over</a>` +
-    (isHost() ? ` &nbsp;·&nbsp; <a id="hostClear">🧹 Host: clear everyone's facts</a>` : ``) +
+    `<button type="button" id="another">${submitLabel}</button><button type="button" id="reset">Start over</button>` +
+    (isHost() ? `<button type="button" id="hostClear">Host: clear everyone's facts</button>` : ``) +
     `</div>`;
 }
 function wireFooter(){
@@ -541,7 +533,7 @@ function submitAnother(){ forceInput = true; render(); }
 function hostClear(){
   confirmModal("Clear EVERYONE's facts?",
     `This deletes all submitted facts and resets the game to 0/${TOTAL}. This can't be undone.`,
-    "Yes, reset the game 🧹", async ()=>{
+    "Yes, reset the game", async ()=>{
       try{
         const res = await fetch(API+"/facts/clear", {
           method:"POST", headers:{"Content-Type":"application/json"},
