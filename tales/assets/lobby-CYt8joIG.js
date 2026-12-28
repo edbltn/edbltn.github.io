@@ -1,0 +1,1 @@
+import"./modulepreload-polyfill-B5Qt9EMX.js";import{a as o,j as t,R as r}from"./index-CWGbJcMJ.js";import{A as e}from"./lobby-DctqQCWG.js";import"./CityEditTiles-HZJf_j-_.js";o(document.getElementById("root")).render(t.jsx(r.StrictMode,{children:t.jsx(e,{})}));
